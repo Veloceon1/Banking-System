@@ -96,7 +96,8 @@ Example: a mask of `3` (1 + 2) allows listing and adding clients only. A check i
 Banking-System/
 ├── BankingSystem.cpp       # application: data layer, logic, screens, menus
 ├── include/
-│   └── clsString.h         # reusable string utility class
+│   ├── clsString.h         # reusable string utility class (used by the app)
+│   └── clsDate.h           # reusable date class (standalone, not used by the app)
 ├── Clients.example.txt     # demo client data
 ├── Users.example.txt       # demo user data
 ├── LICENSE
