@@ -1,0 +1,12 @@
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.pch
+.vs/
+.vscode/
+Debug/
+Release/
+x64/
+Clients.txt
+Users.txt
