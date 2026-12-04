@@ -15,37 +15,14 @@ const string FieldSeparator = "#//#";
 
 struct sClientRecord
 {
-
+    string AccountNumber = "";
+    string PINCode = "";
+    string Name = "";
+    string Phone = "";
+    double AccountBalance = 0.0;
     bool IsMarkedForDeletion = false;
 };
-class clsClient {
-    clsClient(string AccountNumber, string PINCode,
-        string Name, string Phone, double AccountBalance);
-private:
-    string _AccountNumber = "";
-    string _PINCode = "";
-    string _Name = "";
-    string _Phone = "";
-    double _AccountBalance = 0.0;
 
-public:
-
-    string GetAccountNumber() const;
-
-    string GetName() const;
-
-    string GetPhone() const;
-
-    double GetAccountBalance() const;
-
-    bool SetName(string Name);
-    bool SetPhone(string Phone);
-
-    bool Deposit(double Amount);
-    bool Withdraw(double Amount);
-
-    void PrintInfo() const;
-};
 struct sUserRecord
 {
     string Username = "";

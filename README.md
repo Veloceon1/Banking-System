@@ -1,6 +1,18 @@
 # Banking System
 
 A C++ console application that combines a bank-management system with an ATM interface.
+Built as an educational project to practice file handling, menu-driven design, and a bitwise permission system.
+
+> **Scope:** this is a learning project, not production banking software. See [Security and scope](#security-and-scope).
+
+<!--
+## Screenshots
+Add real screenshots to docs/screenshots/ and uncomment:
+
+![Main menu](docs/screenshots/main-menu.png)
+![ATM](docs/screenshots/atm.png)
+![Permissions](docs/screenshots/permissions.png)
+-->
 
 ## Features
 
@@ -9,7 +21,7 @@ A C++ console application that combines a bank-management system with an ATM int
 - Deposit and withdrawal transactions.
 - View total account balances.
 - Manage system users.
-- Role-based access through a permission mask.
+- Role-based access through a permission mask (bitwise flags).
 
 ### ATM
 - Client login using an account number and PIN.
@@ -18,30 +30,82 @@ A C++ console application that combines a bank-management system with an ATM int
 - Deposits.
 - Balance inquiry.
 
-## Repository structure
+## Quick start
 
-```text
-Banking-System/
-├── BankingSystem.cpp
-├── include/
-│   └── clsString.h
-└── README.md
+The program stores data in `Clients.txt` and `Users.txt` in its working directory. These files are git-ignored, so a fresh clone has none, and without a user you cannot log in. Start from the demo files:
+
+```
+copy Users.example.txt Users.txt
+copy Clients.example.txt Clients.txt
 ```
 
-## Requirements
+(`cp` instead of `copy` on Linux/macOS.)
 
-- Microsoft Visual C++ (Visual Studio) with C++11 support or later.
-- Windows console environment. The current implementation uses Windows commands such as `system("cls")` and `system("pause>0")`.
+Demo credentials (fake data, for trying the app only):
+
+| Role | Login |
+| --- | --- |
+| Bank Management | username `admin`, password `1234` (full access) |
+| ATM | account `A101`, PIN `1111` |
+| ATM | account `A102`, PIN `2222` |
 
 ## Build
 
-From a Visual Studio Developer Command Prompt:
+Visual Studio Developer Command Prompt:
 
-```bat
+```
 cl /EHsc /std:c++14 /I include BankingSystem.cpp
 ```
 
-Run the executable from the directory in which you want the application data files to be stored. The program reads and writes `Clients.txt` and `Users.txt` in its working directory.
+g++ (MinGW on Windows, or any g++ install):
+
+```
+g++ -std=c++14 -I include BankingSystem.cpp -o BankingSystem
+```
+
+The code compiles cleanly with `g++ -std=c++14 -Wall`. The screen-clearing and pause commands (`system("cls")`, `system("pause>0")`) are Windows commands, so the intended environment is a Windows console.
+
+## Data format
+
+One record per line, fields separated by `#//#`:
+
+```
+Clients.txt : AccountNumber#//#PIN#//#Name#//#Phone#//#Balance
+Users.txt   : Username#//#Password#//#PermissionMask
+```
+
+## Permission mask
+
+Each permission is a power of two, and a user's mask is the bitwise OR of the permissions they hold. `-1` means full access.
+
+| Permission | Value |
+| --- | --- |
+| List clients | 1 |
+| Add clients | 2 |
+| Delete clients | 4 |
+| Update clients | 8 |
+| Find clients | 16 |
+| Manage transactions | 32 |
+| Manage users | 64 |
+
+Example: a mask of `3` (1 + 2) allows listing and adding clients only. A check is `(Permission & Mask) == Permission`.
+
+## Repository structure
+
+```
+Banking-System/
+├── BankingSystem.cpp       # application: data layer, logic, screens, menus
+├── include/
+│   └── clsString.h         # reusable string utility class
+├── Clients.example.txt     # demo client data
+├── Users.example.txt       # demo user data
+├── LICENSE
+└── README.md
+```
+
+## Design notes
+
+The application itself is written in a procedural style: record `struct`s plus free functions grouped by role (load/save, authentication, transaction processing, display screens, menu handlers) inside one source file. The reusable, class-based part is `clsString`. Splitting the application into classes and separate headers is the main planned improvement.
 
 ## Security and scope
 

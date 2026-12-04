@@ -18,7 +18,9 @@ public:
 
     void SetValue(string NewText) { _Text = NewText; }
     string GetValue() { return _Text; }
+#ifdef _MSC_VER
     __declspec(property(get = GetValue, put = SetValue)) string Value;
+#endif
 
     static short Length(string Text) { return static_cast<short>(Text.length()); }
     short Length() { return Length(_Text); }
