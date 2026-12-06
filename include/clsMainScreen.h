@@ -10,10 +10,11 @@
 #include "clsTransactionsScreen.h"
 #include "clsManageUsersScreen.h"
 #include "clsLoginRegisterScreen.h"
-#include "clsLoginScreen.h"
 #include "clsATMScreen.h"
 #include "Global.h"
 
+
+using namespace std;
 
 using namespace std;
 
