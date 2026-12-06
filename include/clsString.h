@@ -1,9 +1,7 @@
-#pragma once
+﻿#pragma once
 
 #include <iostream>
 #include <vector>
-#include <cctype>
-#include <string>
 
 using namespace std;
 
@@ -11,501 +9,506 @@ class clsString
 {
 
 private:
-    string _Text;
-
-
+    string _Value;
 
 public:
 
-
     clsString()
     {
-        _Text = "";
+        _Value = "";
     }
 
-    clsString(string InitialText)
+    clsString(string Value)
     {
-        _Text = InitialText;
+        _Value = Value;
     }
 
-    void SetValue(string NewText) {
-        _Text = NewText;
+    void SetValue(string Value) {
+        _Value = Value;
     }
 
     string GetValue() {
-        return _Text;
+        return _Value;
     }
 
-#ifdef _MSC_VER
     __declspec(property(get = GetValue, put = SetValue)) string Value;
-#endif
 
-    static short Length(string Text)
+
+    static short Length(string S1)
     {
-        return Text.length();
+        return S1.length();
     };
 
     short Length()
     {
-        return _Text.length();
+        return _Value.length();
     };
 
-    static short CountWords(string Text)
+    static short CountWords(string S1)
     {
-        string Delimiter = " ";
-        short WordCount = 0;
-        size_t DelimiterPosition = 0;
-        string CurrentWord;
 
-        while ((DelimiterPosition = Text.find(Delimiter)) != string::npos)
+        string delim = " ";
+        short Counter = 0;
+        short pos = 0;
+        string sWord;
+
+
+        while ((pos = S1.find(delim)) != std::string::npos)
         {
-            CurrentWord = Text.substr(0, DelimiterPosition);
+            sWord = S1.substr(0, pos);
+            if (sWord != "")
+            {
+                Counter++;
+            }
 
-            if (CurrentWord != "")
-                WordCount++;
 
-            Text.erase(0, DelimiterPosition + Delimiter.length());
+            S1.erase(0, pos + delim.length());
         }
 
-        if (Text != "")
-            WordCount++;
+        if (S1 != "")
+        {
+            Counter++;
+        }
 
-        return WordCount;
+        return Counter;
+
     }
 
     short CountWords()
     {
-        return CountWords(_Text);
+        return CountWords(_Value);
     };
 
-    enum enCharacterType { LowercaseLetters = 0, UppercaseLetters = 1, AllCharacters = 3 };
+    static string  UpperFirstLetterOfEachWord(string S1)
+    {
 
-    static short CountLetters(string Text, enCharacterType LetterType = enCharacterType::AllCharacters)
+        bool isFirstLetter = true;
+
+        for (short i = 0; i < S1.length(); i++)
+        {
+
+            if (S1[i] != ' ' && isFirstLetter)
+            {
+                S1[i] = toupper(S1[i]);
+
+            }
+
+            isFirstLetter = (S1[i] == ' ' ? true : false);
+
+        }
+
+        return S1;
+    }
+
+    void  UpperFirstLetterOfEachWord()
+    {
+
+        _Value = UpperFirstLetterOfEachWord(_Value);
+    }
+
+    static string  LowerFirstLetterOfEachWord(string S1)
+    {
+
+        bool isFirstLetter = true;
+
+        for (short i = 0; i < S1.length(); i++)
+        {
+
+            if (S1[i] != ' ' && isFirstLetter)
+            {
+                S1[i] = tolower(S1[i]);
+
+            }
+
+            isFirstLetter = (S1[i] == ' ' ? true : false);
+
+        }
+
+        return S1;
+    }
+
+    void  LowerFirstLetterOfEachWord()
     {
 
 
-        if (LetterType == enCharacterType::AllCharacters)
+        _Value = LowerFirstLetterOfEachWord(_Value);
+    }
+
+    static string  UpperAllString(string S1)
+    {
+        for (short i = 0; i < S1.length(); i++)
         {
-            return Text.length();
+            S1[i] = toupper(S1[i]);
+        }
+        return S1;
+    }
+
+    void  UpperAllString()
+    {
+        _Value = UpperAllString(_Value);
+    }
+
+    static string  LowerAllString(string S1)
+    {
+        for (short i = 0; i < S1.length(); i++)
+        {
+            S1[i] = tolower(S1[i]);
+        }
+        return S1;
+    }
+
+    void  LowerAllString()
+    {
+        _Value = LowerAllString(_Value);
+    }
+
+    static char  InvertLetterCase(char char1)
+    {
+        return isupper(char1) ? tolower(char1) : toupper(char1);
+    }
+
+    static string  InvertAllLettersCase(string S1)
+    {
+        for (short i = 0; i < S1.length(); i++)
+        {
+            S1[i] = InvertLetterCase(S1[i]);
+        }
+        return S1;
+    }
+
+    void  InvertAllLettersCase()
+    {
+        _Value = InvertAllLettersCase(_Value);
+    }
+
+    enum enWhatToCount { SmallLetters = 0, CapitalLetters = 1, All = 3 };
+
+    static short CountLetters(string S1, enWhatToCount WhatToCount = enWhatToCount::All)
+    {
+
+
+        if (WhatToCount == enWhatToCount::All)
+        {
+            return S1.length();
         }
 
-        short LetterCount = 0;
+        short Counter = 0;
 
-        for (short Index = 0; Index < Text.length(); Index++)
+        for (short i = 0; i < S1.length(); i++)
         {
 
-            if (LetterType == enCharacterType::UppercaseLetters && isupper(Text[Index]))
-                LetterCount++;
+            if (WhatToCount == enWhatToCount::CapitalLetters && isupper(S1[i]))
+                Counter++;
 
 
-            if (LetterType == enCharacterType::LowercaseLetters && islower(Text[Index]))
-                LetterCount++;
+            if (WhatToCount == enWhatToCount::SmallLetters && islower(S1[i]))
+                Counter++;
 
 
         }
 
-        return LetterCount;
+        return Counter;
 
     }
 
-
-    static short CountCharacter(string Text, char TargetCharacter, bool CaseSensitive = true)
+    static short  CountCapitalLetters(string S1)
     {
 
-        short CharacterCount = 0;
+        short Counter = 0;
 
-        for (short Index = 0; Index < Text.length(); Index++)
+        for (short i = 0; i < S1.length(); i++)
         {
 
-            if (CaseSensitive)
+            if (isupper(S1[i]))
+                Counter++;
+
+        }
+
+        return Counter;
+    }
+
+    short  CountCapitalLetters()
+    {
+        return CountCapitalLetters(_Value);
+    }
+
+    static short  CountSmallLetters(string S1)
+    {
+
+        short Counter = 0;
+
+        for (short i = 0; i < S1.length(); i++)
+        {
+
+            if (islower(S1[i]))
+                Counter++;
+
+        }
+
+        return Counter;
+    }
+
+    short  CountSmallLetters()
+    {
+        return CountSmallLetters(_Value);
+    }
+
+    static short  CountSpecificLetter(string S1, char Letter, bool MatchCase = true)
+    {
+
+        short Counter = 0;
+
+        for (short i = 0; i < S1.length(); i++)
+        {
+
+            if (MatchCase)
             {
-                if (Text[Index] == TargetCharacter)
-                    CharacterCount++;
+                if (S1[i] == Letter)
+                    Counter++;
             }
             else
             {
-                if (tolower(Text[Index]) == tolower(TargetCharacter))
-                    CharacterCount++;
+                if (tolower(S1[i]) == tolower(Letter))
+                    Counter++;
             }
 
         }
 
-        return CharacterCount;
+        return Counter;
     }
 
-    short CountCharacter(char TargetCharacter, bool CaseSensitive = true)
+    short  CountSpecificLetter(char Letter, bool MatchCase = true)
     {
-        return CountCharacter(_Text, TargetCharacter, CaseSensitive);
+        return CountSpecificLetter(_Value, Letter, MatchCase);
     }
 
-
-    static bool IsVowel(char Character)
+    static bool IsVowel(char Ch1)
     {
-        Character = tolower(Character);
+        Ch1 = tolower(Ch1);
 
-        return ((Character == 'a') || (Character == 'e') || (Character == 'i') || (Character == 'o') || (Character == 'u'));
+        return ((Ch1 == 'a') || (Ch1 == 'e') || (Ch1 == 'i') || (Ch1 == 'o') || (Ch1 == 'u'));
 
     }
 
-    static short CountVowels(string Text)
+    static short  CountVowels(string S1)
     {
 
-        short VowelCount = 0;
+        short Counter = 0;
 
-        for (short Index = 0; Index < Text.length(); Index++)
+        for (short i = 0; i < S1.length(); i++)
         {
 
-            if (IsVowel(Text[Index]))
-                VowelCount++;
+            if (IsVowel(S1[i]))
+                Counter++;
 
         }
 
-        return VowelCount;
-    }
-    short CountVowels()
-    {
-        return CountVowels(_Text);
+        return Counter;
     }
 
+    short  CountVowels()
+    {
+        return CountVowels(_Value);
+    }
 
-    static string CapitalizeWords(string Text)
+    static vector<string> Split(string S1, string Delim)
     {
 
-        bool IsFirstLetter = true;
+        vector<string> vString;
 
-        for (short Index = 0; Index < Text.length(); Index++)
+        short pos = 0;
+        string sWord;
+
+
+        while ((pos = S1.find(Delim)) != std::string::npos)
         {
+            sWord = S1.substr(0, pos);
 
-            if (Text[Index] != ' ' && IsFirstLetter)
+
+            vString.push_back(sWord);
+
+
+            S1.erase(0, pos + Delim.length());
+        }
+
+        if (S1 != "")
+        {
+            vString.push_back(S1);
+        }
+
+        return vString;
+
+    }
+
+    vector<string> Split(string Delim)
+    {
+        return Split(_Value, Delim);
+    }
+
+    static string TrimLeft(string S1)
+    {
+
+
+        for (short i = 0; i < S1.length(); i++)
+        {
+            if (S1[i] != ' ')
             {
-                Text[Index] = toupper(Text[Index]);
-
-            }
-
-            IsFirstLetter = (Text[Index] == ' ' ? true : false);
-
-        }
-
-        return Text;
-    }
-
-    void CapitalizeWords()
-    {
-        _Text = CapitalizeWords(_Text);
-    }
-
-    static string LowercaseWordInitials(string Text)
-    {
-
-        bool IsFirstLetter = true;
-
-        for (short Index = 0; Index < Text.length(); Index++)
-        {
-
-            if (Text[Index] != ' ' && IsFirstLetter)
-            {
-                Text[Index] = tolower(Text[Index]);
-
-            }
-
-            IsFirstLetter = (Text[Index] == ' ' ? true : false);
-
-        }
-
-        return Text;
-    }
-
-    void LowercaseWordInitials()
-    {
-
-
-        _Text = LowercaseWordInitials(_Text);
-    }
-
-    static string ToUpperCase(string Text)
-    {
-        for (short Index = 0; Index < Text.length(); Index++)
-        {
-            Text[Index] = toupper(Text[Index]);
-        }
-        return Text;
-    }
-
-    void ToUpperCase()
-    {
-        _Text = ToUpperCase(_Text);
-    }
-
-    static string ToLowerCase(string Text)
-    {
-        for (short Index = 0; Index < Text.length(); Index++)
-        {
-            Text[Index] = tolower(Text[Index]);
-        }
-        return Text;
-    }
-
-    void ToLowerCase()
-    {
-        _Text = ToLowerCase(_Text);
-    }
-
-    static char ToggleCase(char Character)
-    {
-        return isupper(Character) ? tolower(Character) : toupper(Character);
-    }
-
-    static string ToggleCase(string Text)
-    {
-        for (short Index = 0; Index < Text.length(); Index++)
-        {
-            Text[Index] = ToggleCase(Text[Index]);
-        }
-        return Text;
-    }
-
-    void ToggleCase()
-    {
-        _Text = ToggleCase(_Text);
-    }
-
-
-    static vector<string> Split(string Text, string Delimiter)
-    {
-
-        vector<string> Words;
-
-        short DelimiterPosition = 0;
-        string CurrentWord;
-
-        while ((DelimiterPosition = Text.find(Delimiter)) != std::string::npos)
-        {
-            CurrentWord = Text.substr(0, DelimiterPosition);
-            if (CurrentWord != "")
-            {
-                Words.push_back(CurrentWord);
-            }
-
-            Text.erase(0, DelimiterPosition + Delimiter.length());
-        }
-
-        if (Text != "")
-        {
-            Words.push_back(Text);
-        }
-
-        return Words;
-
-    }
-
-    vector<string> Split(string Delimiter)
-    {
-        return Split(_Text, Delimiter);
-    }
-
-
-    static string Join(const vector<string>& Words, const string& Delimiter)
-    {
-        string Result;
-
-        for (size_t Index = 0; Index < Words.size(); Index++)
-        {
-            if (Index > 0)
-                Result += Delimiter;
-
-            Result += Words[Index];
-        }
-
-        return Result;
-    }
-
-    static string Join(string TextArray[], short ArrayLength, string Delimiter)
-    {
-
-        string Result = "";
-
-        for (short Index = 0; Index < ArrayLength; Index++)
-        {
-            Result = Result + TextArray[Index] + Delimiter;
-        }
-
-        return Result.substr(0, Result.length() - Delimiter.length());
-
-    }
-
-    static string TrimLeft(string Text)
-    {
-
-
-        for (short Index = 0; Index < Text.length(); Index++)
-        {
-            if (Text[Index] != ' ')
-            {
-                return Text.substr(Index, Text.length() - Index);
+                return S1.substr(i, S1.length() - i);
             }
         }
         return "";
     }
+
     void TrimLeft()
     {
-        _Text = TrimLeft(_Text);
+        _Value = TrimLeft(_Value);
     }
 
-    static string TrimRight(string Text)
+    static string TrimRight(string S1)
     {
 
 
-        for (short Index = Text.length() - 1; Index >= 0; Index--)
+        for (short i = S1.length() - 1; i >= 0; i--)
         {
-            if (Text[Index] != ' ')
+            if (S1[i] != ' ')
             {
-                return Text.substr(0, Index + 1);
+                return S1.substr(0, i + 1);
             }
         }
         return "";
     }
+
     void TrimRight()
     {
-        _Text = TrimRight(_Text);
+        _Value = TrimRight(_Value);
     }
 
-    static string Trim(string Text)
+    static string Trim(string S1)
     {
-        return (TrimLeft(TrimRight(Text)));
+        return (TrimLeft(TrimRight(S1)));
 
     }
+
     void Trim()
     {
-        _Text = Trim(_Text);
+        _Value = Trim(_Value);
     }
 
-    static string ReverseWordOrder(string Text)
+    static string JoinString(vector<string> vString, string Delim)
     {
 
-        vector<string> Words;
-        string Result = "";
+        string S1 = "";
 
-        Words = Split(Text, " ");
+        for (string& s : vString)
+        {
+            S1 = S1 + s + Delim;
+        }
 
-        vector<string>::iterator WordIterator = Words.end();
+        return S1.substr(0, S1.length() - Delim.length());
 
-        while (WordIterator != Words.begin())
+
+    }
+
+    static string JoinString(string arrString[], short Length, string Delim)
+    {
+
+        string S1 = "";
+
+        for (short i = 0; i < Length; i++)
+        {
+            S1 = S1 + arrString[i] + Delim;
+        }
+
+        return S1.substr(0, S1.length() - Delim.length());
+
+    }
+
+    static string ReverseWordsInString(string S1)
+    {
+
+        vector<string> vString;
+        string S2 = "";
+
+        vString = Split(S1, " ");
+
+
+        vector<string>::iterator iter = vString.end();
+
+        while (iter != vString.begin())
         {
 
-            --WordIterator;
+            --iter;
 
-            Result += *WordIterator + " ";
+            S2 += *iter + " ";
 
         }
 
-        Result = Result.substr(0, Result.length() - 1);
+        S2 = S2.substr(0, S2.length() - 1);
 
-        return Result;
-    }
-    void ReverseWordOrder()
-    {
-        _Text = ReverseWordOrder(_Text);
+        return S2;
     }
 
-    static string ReplaceWord(string Text, string TargetWord, string ReplacementWord, bool CaseSensitive = true)
+    void ReverseWordsInString()
+    {
+        _Value = ReverseWordsInString(_Value);
+    }
+
+    static string ReplaceWord(string S1, string StringToReplace, string sRepalceTo, bool MatchCase = true)
     {
 
-        vector<string> Words = Split(Text, " ");
+        vector<string> vString = Split(S1, " ");
 
-        for (string& CurrentWord : Words)
+        for (string& s : vString)
         {
 
-            if (CaseSensitive)
+            if (MatchCase)
             {
-                if (CurrentWord == TargetWord)
+                if (s == StringToReplace)
                 {
-                    CurrentWord = ReplacementWord;
+                    s = sRepalceTo;
                 }
 
             }
             else
             {
-                if (ToLowerCase(CurrentWord) == ToLowerCase(TargetWord))
+                if (LowerAllString(s) == LowerAllString(StringToReplace))
                 {
-                    CurrentWord = ReplacementWord;
+                    s = sRepalceTo;
                 }
 
             }
 
         }
 
-        return Join(Words, " ");
-    }
-    string ReplaceWord(string TargetWord, string ReplacementWord)
-    {
-        return ReplaceWord(_Text, TargetWord, ReplacementWord);
+        return JoinString(vString, " ");
     }
 
-    static string RemovePunctuation(string Text)
+    string ReplaceWord(string StringToReplace, string sRepalceTo)
+    {
+        return ReplaceWord(_Value, StringToReplace, sRepalceTo);
+    }
+
+    static string RemovePunctuations(string S1)
     {
 
-        string Result = "";
+        string S2 = "";
 
-        for (short Index = 0; Index < Text.length(); Index++)
+        for (short i = 0; i < S1.length(); i++)
         {
-            if (!ispunct(Text[Index]))
+            if (!ispunct(S1[i]))
             {
-                Result += Text[Index];
+                S2 += S1[i];
             }
         }
 
-        return Result;
+        return S2;
 
     }
-    void RemovePunctuation()
+
+    void RemovePunctuations()
     {
-        _Text = RemovePunctuation(_Text);
+        _Value = RemovePunctuations(_Value);
     }
 
-    void PrintFirstLetterOfEachWord()
-    {
-        bool IsFirstLetter = true;
-        cout << "\nFirst letters of this string: \n";
-        for (size_t Index = 0; Index < _Text.length(); Index++)
-        {
-            if (_Text[Index] != ' ' && IsFirstLetter)
-            {
-                cout << _Text[Index] << endl;
-            }
-            IsFirstLetter = (_Text[Index] == ' ');
-        }
-    }
-    void PrintVowels()
-    {
-        cout << "\nVowels in string are : ";
-        for (size_t Index = 0; Index < _Text.length(); Index++)
-        {
-            if (IsVowel(_Text[Index]))
-                cout << _Text[Index] << "   ";
-        }
-        cout << endl;
-    }
-    void PrintWords()
-    {
-        string Text = _Text;
-        string Delimiter = " ";
-        size_t DelimiterPosition = 0;
-        string CurrentWord;
-
-        cout << "\nYour string words are : \n";
-
-        while ((DelimiterPosition = Text.find(Delimiter)) != string::npos)
-        {
-            CurrentWord = Text.substr(0, DelimiterPosition);
-
-            if (CurrentWord != "")
-                cout << CurrentWord << endl;
-
-            Text.erase(0, DelimiterPosition + Delimiter.length());
-        }
-
-        if (Text != "")
-            cout << Text << endl;
-    }
 
 };
