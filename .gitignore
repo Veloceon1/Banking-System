@@ -8,5 +8,11 @@
 Debug/
 Release/
 x64/
+
+# Runtime data files
 Clients.txt
 Users.txt
+LoginRegister.txt
+TransferLog.txt
+ATMTransactions.txt
+ATMLockedAccounts.txt
